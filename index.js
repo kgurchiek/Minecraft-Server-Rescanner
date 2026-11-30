@@ -136,7 +136,7 @@ async function main(game) {
     if (config.maxmind.update) await updateMaxmind();
     const cityLookup = await maxmind.open('./GeoLite2-City.mmdb');
     const asnLookup = await maxmind.open('./GeoLite2-ASN.mmdb');
-    let scanAuth = config.java.auth && Date.now() / 1000 >= lastAuth + config.java.authScanDelay;
+    let scanAuth = config.java.scan && config.java.auth && Date.now() / 1000 >= lastAuth + config.java.authScanDelay;
     if (scanAuth) {
         console.log(`[${game}] Auth scan`);
         lastAuth = Math.round(Date.now() / 1000);
