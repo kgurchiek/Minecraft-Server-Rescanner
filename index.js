@@ -76,7 +76,7 @@ async function updateMaxmind() {
             });
             if (response.status != 200) return console.error(`Error fetching MaxMind database headers (code ${response.status})`);
         } catch (err) {
-            return console.rerror('Error fetching MaxMind database:', err);
+            return console.error('Error fetching MaxMind database:', err);
         }
 
         let newUpdate = new Date(response.headers.get('last-modified')).getTime();
@@ -106,7 +106,7 @@ async function updateMaxmind() {
             });
             if (response.status != 200) return console.error(`Error fetching MaxMind database headers (code ${response.status})`);
         } catch (err) {
-            return console.rerror('Error fetching MaxMind database:', err);
+            return console.error('Error fetching MaxMind database:', err);
         }
 
         newUpdate = new Date(response.headers.get('last-modified')).getTime();
